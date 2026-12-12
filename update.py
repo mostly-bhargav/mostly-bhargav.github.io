@@ -102,7 +102,7 @@ def build_docs():
             "description": "",
         })
         st = f.stat()
-        docs.append({"file": f"docs/{f.name}", "title": meta["title"], "description": meta["description"],
+        docs.append({"file": f"docs/{f.name}", "title": meta["title"], "description": meta["description"], "image": meta.get("image", ""),
                      "type": f.suffix.lstrip(".").upper() or "FILE", "size": st.st_size,
                      "added": datetime.date.fromtimestamp(st.st_mtime).isoformat()})
     info = {k: v for k, v in info.items() if (ROOT / "docs" / k).exists()}
