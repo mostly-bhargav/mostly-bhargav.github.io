@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Salted Sugar</title>
+<meta name="description" content="The Salted Sugar: tech, career and life in the UK. Every video on UK visas and ILR, jobs, money and YouTube and AI tips, plus free guides to download.">
+<meta property="og:title" content="The Salted Sugar">
+<meta property="og:description" content="Tech, career and life in the UK: every video plus free guides to download.">
+<meta property="og:image" content="img/banner.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070B18;--bg2:#0B1226;--bg3:#111A36;--line:#1E2A4F;--ink:#F2F6FF;--mut:#9FB0D6;--blue:#3B82F6;--cyan:#22D3EE;--ind:#6366F1;--grad:linear-gradient(90deg,#22D3EE,#3B82F6 55%,#6366F1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,44px)}
+.lede{color:var(--mut);max-width:62ch;margin:.6em 0 0}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);text-decoration:none;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--grad);border:0;color:#04101f}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#070B18e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;flex:none}
+.brand img{width:36px;height:36px;border-radius:50%}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 auto 0 12px;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--mut);font-weight:500}
+nav ul a:hover{color:var(--ink);background:var(--bg3)}
+@media(max-width:760px){nav ul{display:none}.brand span{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070B18 18%,#070B18cc 48%,#070B1866),linear-gradient(0deg,#070B18,transparent 40%),url(img/banner.jpg) center/cover no-repeat}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,7vw,96px)}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#0B1226b3;color:var(--mut);font-size:14px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--cyan))}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:flex;gap:28px;margin-top:30px;color:var(--mut);font-size:14px}
+.stats b{display:block;color:var(--ink);font-size:28px;line-height:1.1}
+.feat{display:block;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 30px 80px -20px #000a,0 0 0 1px #3B82F622;cursor:pointer;text-align:left;padding:0;width:100%}
+.feat img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.feat .cap{position:absolute;inset:auto 0 0;padding:48px 20px 18px;background:linear-gradient(0deg,#070B18f2,#070B1800)}
+.feat small{color:var(--cyan);font-weight:600}
+.feat h3{font-size:clamp(17px,2vw,22px);margin-top:4px}
+.play{position:absolute;left:50%;top:42%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 30px #3B82F680;transition:scale .2s}
+.play svg{width:28px;height:28px;margin-left:4px;fill:#04101f}
+.feat:hover .play,.card:hover .play{scale:1.08}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{background:linear-gradient(0deg,#070B18 30%,#070B18b3),url(img/banner.jpg) center/cover no-repeat}}
+
+/* filter bar */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:28px 0 24px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);cursor:pointer;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button span{opacity:.6;margin-left:4px}
+.search{position:relative;flex:1 1 240px;max-width:340px}
+.search input{width:100%;min-height:44px;font-size:16px;padding:0 16px 0 42px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.search svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--mut)}
+
+/* video grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px 20px}
+.card{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}
+.thumb{position:relative;border-radius:14px;overflow:hidden;background:var(--bg3);border:1px solid var(--line)}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:scale .3s}
+.card:hover .thumb img{scale:1.04}
+.card .play{width:52px;height:52px;top:50%;opacity:0;transition:opacity .2s,scale .2s}
+.card .play svg{width:20px;height:20px}
+.card:hover .play,.card:focus-visible .play{opacity:1}
+.dur{position:absolute;right:8px;bottom:8px;background:#000c;padding:2px 7px;border-radius:6px;font-size:13px;font-weight:600}
+.card h3{font-size:16px;font-weight:600;line-height:1.35;margin:12px 2px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:13px;color:var(--mut);margin-left:2px;display:inline-flex;align-items:center;gap:6px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.empty{padding:40px;border:1px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center}
+
+/* shorts */
+.shorts-band{background:var(--bg2);border-block:1px solid var(--line)}
+.rowhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);cursor:pointer;display:grid;place-items:center}
+.arrows svg{width:18px;height:18px;stroke:var(--ink)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:28px;scrollbar-width:thin}
+.rail>.card{flex:0 0 clamp(150px,18vw,200px);scroll-snap-align:start}
+.rail .thumb img{aspect-ratio:9/16}
+.rail .card h3{font-size:14px}
+
+/* downloads */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:28px}
+.doc{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.ftype{flex:none;width:52px;height:64px;border-radius:8px 18px 8px 8px;background:var(--grad);color:#04101f;font-weight:700;font-size:13px;display:grid;place-items:end center;padding-bottom:9px}
+.doc h3{font-size:18px}
+.doc p{margin:4px 0 12px;color:var(--mut);font-size:15px}
+.doc .meta{font-size:13px;color:var(--mut);margin-bottom:12px}
+.doc .btn{min-height:40px;padding:0 16px}
+.docs-empty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;padding:28px;border:1px dashed #3B82F666;border-radius:18px;background:var(--bg2)}
+.docs-empty .ftype{width:64px;height:80px;font-size:15px}
+.docs-empty p{margin:6px 0 0;color:var(--mut)}
+
+/* connect */
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:28px}
+.soc{display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,translate .2s}
+.soc:hover{border-color:var(--blue);translate:0 -2px}
+.soc .ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--bg)}
+.soc .ic svg{width:28px;height:28px}
+.soc b{display:block;font-size:17px}
+.soc span{color:var(--mut);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+
+/* player */
+dialog{padding:0;border:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:var(--ink)}
+dialog.vert{max-width:min(420px,92vw)}
+dialog::backdrop{background:#020510e6}
+.frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+dialog.vert .frame{aspect-ratio:9/16;max-height:82vh;margin:0 auto}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.dhead h3{font-size:17px;font-weight:600}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);cursor:pointer;font-size:22px;line-height:1}
+.dfoot{margin-top:10px;font-size:14px}
+.dfoot a{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>The Salted <b>Sugar</b></span></a>
+    <ul>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#shorts">Shorts</a></li>
+      <li><a href="#downloads">Free downloads</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+    <a class="btn pri" href="https://www.youtube.com/@the_saltedsugar?sub_confirmation=1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Subscribe</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Tech, career and life in the UK</h1>
+      <p class="lede">UK visas and ILR rules, landing a sponsored job, saving money in pounds, and growing on YouTube with AI. Explained in Hindi and English, from real life in the UK.</p>
+      <div class="chips" id="heroChips"></div>
+      <div class="cta">
+        <a class="btn pri" href="#videos">Watch the videos</a>
+        <a class="btn" href="#downloads">Free downloads</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <button class="feat" id="feat" type="button" aria-label="Play the latest video"></button>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="videos">
+    <div class="wrap">
+      <h2>Videos</h2>
+      <p class="lede">Every long video on the channel, newest first. Pick a topic or search.</p>
+      <div class="bar">
+        <div class="tabs" id="tabs" role="group" aria-label="Filter by topic"></div>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search videos, e.g. ILR" aria-label="Search videos"></label>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band shorts-band" id="shorts">
+    <div class="wrap">
+      <div class="rowhead">
+        <div><h2>Shorts</h2><p class="lede" id="shortsLede">Quick one-minute answers.</p></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Previous Shorts"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="next" aria-label="Next Shorts"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+
+  <section class="band" id="downloads">
+    <div class="wrap">
+      <h2>Free downloads</h2>
+      <p class="lede">Checklists, guides and documents mentioned in the videos. Free to download.</p>
+      <div id="docs"></div>
+    </div>
+  </section>
+
+  <section class="band shorts-band" id="connect">
+    <div class="wrap">
+      <h2>Connect</h2>
+      <p class="lede">Follow wherever you watch.</p>
+      <div class="socials" id="socials"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> The Salted Sugar</span><span>Tech · Career · Life</span></div>
+</footer>
+
+<dialog id="player" aria-label="Video player">
+  <div class="dhead"><h3 id="ptitle"></h3><button class="x" type="button" id="pclose" aria-label="Close video">×</button></div>
+  <div class="frame" id="pframe"></div>
+  <div class="dfoot"><a id="plink" href="#" target="_blank" rel="noopener">Watch on YouTube</a></div>
+</dialog>
+
+<script>
+{
+// Social links: edit here. A link left empty is hidden.
+const SOCIAL = [
+  {name:'YouTube', handle:'@the_saltedsugar', url:'https://www.youtube.com/@the_saltedsugar', bg:'#FF0033',
+   svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>'},
+  {name:'Instagram', handle:'@mostly_bhargav', url:'https://www.instagram.com/mostly_bhargav', bg:'linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)',
+   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>'},
+  {name:'Facebook', handle:'Bhargav Sardhara', url:'', bg:'#1877F2',
+   svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>'},
+  {name:'All links', handle:'beacons.ai/mostly_bhargav', url:'https://beacons.ai/mostly_bhargav', bg:'#F2F6FF',
+   svg:'<svg viewBox="0 0 24 24" fill="#070B18"><circle cx="7" cy="7" r="3.2"/><circle cx="16.5" cy="6" r="2.4"/><circle cx="8.5" cy="16.5" r="2.6"/><circle cx="16.5" cy="15.5" r="3.6"/></svg>'},
+];
+const COLORS = {visa:'#22D3EE', jobs:'#3B82F6', money:'#34D399', creator:'#A78BFA', fun:'#F472B6'};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
+const thumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+let V = [], T = [], topic = 'all', q = '';
+
+$('#yr').textContent = new Date().getFullYear();
+
+$('#socials').innerHTML = SOCIAL.filter(s => s.url).map(s =>
+  `<a class="soc" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="ic" style="background:${s.bg}">${s.svg}</span><span><b>${esc(s.name)}</b><span>${esc(s.handle)}</span></span></a>`).join('');
+
+const card = v => `<button type="button" class="card" data-id="${esc(v.id)}">
+  <div class="thumb"><img loading="lazy" src="${thumb(v.id)}" alt="">${PLAY}${v.length ? `<span class="dur">${esc(v.length)}</span>` : ''}</div>
+  <h3>${esc(v.title)}</h3><span class="tag" style="--c:${COLORS[v.topic] || '#9FB0D6'}"><i></i>${esc(label(v.topic))}</span></button>`;
+const label = k => (T.find(t => t.key === k) || {}).label || '';
+const match = v => (topic === 'all' || v.topic === topic) && (!q || v.title.toLowerCase().includes(q));
+
+function render() {
+  const longs = V.filter(v => v.type === 'long' && match(v));
+  const shorts = V.filter(v => v.type === 'short' && match(v));
+  $('#grid').innerHTML = longs.length ? longs.map(card).join('') : '<p class="empty">No long videos match yet. Try the Shorts below or another topic.</p>';
+  $('#rail').innerHTML = shorts.length ? shorts.map(card).join('') : '<p class="empty">No Shorts match.</p>';
+  $('#shortsLede').textContent = `${shorts.length} quick one-minute answers${topic === 'all' && !q ? '' : ' for this filter'}.`;
+  $('#rail').scrollTo({left: 0});
+  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-pressed', b.dataset.k === topic);
+}
+
+function open(id) {
+  const v = V.find(x => x.id === id); if (!v) return;
+  const d = $('#player');
+  d.classList.toggle('vert', v.type === 'short');
+  $('#ptitle').textContent = v.title;
+  $('#plink').href = v.type === 'short' ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
+  $('#pframe').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  d.showModal();
+}
+const close = () => { $('#pframe').innerHTML = ''; $('#player').close(); };
+$('#pclose').addEventListener('click', close);
+$('#player').addEventListener('click', e => { if (e.target === e.currentTarget) close(); });
+$('#player').addEventListener('close', () => { $('#pframe').innerHTML = ''; });
+document.addEventListener('click', e => { const c = e.target.closest('.card,.feat'); if (c?.dataset.id) open(c.dataset.id); });
+$('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { topic = b.dataset.k; render(); } });
+$('#heroChips').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { topic = b.dataset.k; render(); } });
+const step = dir => { const r = $('#rail'); r.scrollBy({left: dir * r.clientWidth * .8, behavior: 'smooth'}); };
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+$('#rail').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+fetch('videos.json',{cache:'no-cache'}).then(r => r.json()).then(d => {
+  V = d.videos; T = d.topics;
+  const count = k => V.filter(v => v.topic === k).length;
+  $('#tabs').innerHTML = `<button type="button" data-k="all">All<span>${V.length}</span></button>` +
+    T.map(t => `<button type="button" data-k="${esc(t.key)}">${esc(t.label)}<span>${count(t.key)}</span></button>`).join('');
+  $('#heroChips').innerHTML = T.filter(t => t.key !== 'fun').map(t =>
+    `<a class="chip" href="#videos" data-k="${esc(t.key)}" style="--c:${COLORS[t.key]}"><i></i>${esc(t.label)}</a>`).join('');
+  $('#stats').innerHTML = `<span><b>${V.filter(v => v.type === 'long').length}</b>videos</span><span><b>${V.filter(v => v.type === 'short').length}</b>Shorts</span><span><b>${T.length}</b>topics</span>`;
+  const f = V.find(v => v.type === 'long');
+  if (f) { const fe = $('#feat'); fe.dataset.id = f.id;
+    fe.innerHTML = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src='${thumb(f.id)}'" alt="">${PLAY}<span class="cap"><small>Latest video</small><h3>${esc(f.title)}</h3></span>`; }
+  render();
+}).catch(() => { $('#grid').innerHTML = '<p class="empty">Videos could not load. Watch them all on <a href="https://www.youtube.com/@the_saltedsugar">YouTube</a>.</p>'; });
+
+const size = b => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+fetch('docs.json',{cache:'no-cache'}).then(r => r.json()).then(d => {
+  const docs = d.docs || [];
+  $('#docs').innerHTML = docs.length ? `<div class="docs">${docs.map(x => `<div class="doc"><span class="ftype">${esc(x.type)}</span><div>
+    <h3>${esc(x.title)}</h3>${x.description ? `<p>${esc(x.description)}</p>` : ''}<div class="meta">${esc(x.type)} · ${size(x.size)}</div>
+    <a class="btn pri" href="${esc(x.file)}" download>Download</a> <a class="btn" href="${esc(x.file)}" target="_blank" rel="noopener">Open</a></div></div>`).join('')}</div>`
+  : `<div class="docs-empty"><span class="ftype">PDF</span><div><h3>The first free guide is on its way</h3><p>Guides and checklists from the videos will appear here. Subscribe on YouTube to hear when they land.</p></div></div>`;
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
