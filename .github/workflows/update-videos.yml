@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   update:
@@ -19,6 +20,8 @@ jobs:
       - name: Add new uploads to videos.json
         run: python3 update.py --videos
       - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet videos.json; then
             echo "No new uploads."
@@ -28,4 +31,6 @@ jobs:
             git add videos.json
             git commit -m "Add new YouTube uploads"
             git push
+            # pushes made by this job don't always start a Pages build, so ask for one
+            gh api -X POST repos/${{ github.repository }}/pages/builds || true
           fi
