@@ -3,13 +3,14 @@
 
   python3 update.py          # add new YouTube uploads + list files in docs/
   python3 update.py --docs   # only re-list docs/ (no internet needed)
+  python3 update.py --videos # only new uploads (what the daily GitHub job runs)
 
 Videos: keeps videos.json, adds any new uploads from the channel's RSS feed
 (the 15 latest), tells Shorts from long videos, and sorts each into a topic.
 Docs: every file dropped into docs/ becomes a download on the site. Titles
 and one-line descriptions live in docs-info.json (filled in for new files).
 """
-import json, re, sys, os, datetime, urllib.request, xml.etree.ElementTree as ET
+import json, re, sys, os, datetime, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -46,17 +47,19 @@ def topic(title):
             return key
 
 
-def is_short(vid):
+def is_short(vid, title=""):
+    """YouTube keeps a Short on /shorts/ID and sends a long video to /watch."""
     req = urllib.request.Request(f"https://www.youtube.com/shorts/{vid}", method="HEAD",
                                  headers={"User-Agent": "Mozilla/5.0"})
-
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, *a, **k):
-            return None
     try:
-        return urllib.request.build_opener(NoRedirect).open(req, timeout=15).status == 200
+        url = urllib.request.urlopen(req, timeout=15).url
+        if "/watch" in url:
+            return False
+        if f"/shorts/{vid}" in url:
+            return True
     except Exception:
-        return False
+        pass
+    return "#short" in title.lower()  # no clear answer: fall back to the title
 
 
 def load_videos():
@@ -75,7 +78,7 @@ def add_new_uploads(vids):
         xml = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
     except Exception as e:
         print("Could not reach YouTube, kept the current video list:", e)
-        return vids
+        return [], vids
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
     known = {v["id"] for v in vids}
     new = []
@@ -83,11 +86,11 @@ def add_new_uploads(vids):
         vid = e.find("yt:videoId", ns).text
         if vid in known:
             continue
-        new.append({"id": vid, "raw": e.find("a:title", ns).text, "type": "short" if is_short(vid) else "long",
+        new.append({"id": vid, "raw": e.find("a:title", ns).text, "type": "short" if is_short(vid, e.find("a:title", ns).text) else "long",
                     "published": e.find("a:published", ns).text[:10]})
     for v in new:
         print(f"  new {v['type']}: {clean(v['raw'])}")
-    return new + vids  # RSS is newest first, so new uploads go to the top
+    return new, new + vids  # RSS is newest first, so new uploads go to the top
 
 
 def build_docs():
@@ -113,19 +116,21 @@ def build_docs():
 
 def main():
     if "--docs" not in sys.argv:
-        vids = add_new_uploads(load_videos())
+        old = json.loads((ROOT / "videos.json").read_text()) if (ROOT / "videos.json").exists() else {}
+        new, vids = add_new_uploads(load_videos())
         for v in vids:
             v["title"] = clean(v["raw"])
             v.setdefault("topic", topic(v["raw"]))
         out = {"channel": "https://www.youtube.com/@the_saltedsugar",
                "topics": [{"key": k, "label": l} for k, l, _ in TOPICS],
-               "updated": datetime.date.today().isoformat(), "videos": vids}
+               "updated": datetime.date.today().isoformat() if new or not old else old.get("updated"), "videos": vids}
         (ROOT / "videos.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
         counts = {}
         for v in vids:
             counts[v["topic"]] = counts.get(v["topic"], 0) + 1
         print(f"videos.json: {len(vids)} videos", counts)
-    build_docs()
+    if "--videos" not in sys.argv:
+        build_docs()
 
 
 if __name__ == "__main__":

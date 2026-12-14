@@ -25,3 +25,10 @@ sorts each into a topic, and adds them to the top. Then publish again.
 
 ## Preview on this Mac
 `python3 -m http.server 8765` in this folder, then open http://localhost:8765
+
+## New videos are added automatically
+
+GitHub runs `update.py --videos` every morning (`.github/workflows/update-videos.yml`).
+A new upload shows on the site within a day. For an update right now: GitHub →
+repo → Actions → "Add new YouTube uploads" → Run workflow. Documents in `docs/`
+are still added by hand with `python3 update.py --docs`.
