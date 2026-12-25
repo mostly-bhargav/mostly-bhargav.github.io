@@ -4,7 +4,8 @@ Everything for the site lives in this folder.
 
 | File / folder | What it is |
 |---|---|
-| `index.html` | The page itself (design, sections, social links at the top of the script) |
+| `index.html` | The page itself. Guides, calls and prices are in the `GOODS` list near the bottom |
+| `film.js` | The 3D sugar cube, built from `3d/film.js` with `3d/build.sh` |
 | `videos.json` | Every YouTube video and its topic (made by `update.py`) |
 | `docs/` | **Drop your documents here.** Each file becomes a download button |
 | `docs-info.json` | Title + one-line description for each document (edit freely) |
@@ -30,5 +31,6 @@ sorts each into a topic, and adds them to the top. Then publish again.
 
 GitHub runs `update.py --videos` every morning (`.github/workflows/update-videos.yml`).
 A new upload shows on the site within a day. For an update right now: GitHub →
-repo → Actions → "Add new YouTube uploads" → Run workflow. Documents in `docs/`
+repo → Actions → "Add new YouTube uploads" → Run workflow.
+It also hides videos you delete or make private, and shows them again if they go public. Documents in `docs/`
 are still added by hand with `python3 update.py --docs`.

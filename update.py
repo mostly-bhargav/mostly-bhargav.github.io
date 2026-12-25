@@ -7,10 +7,13 @@
 
 Videos: keeps videos.json, adds any new uploads from the channel's RSS feed
 (the 15 latest), tells Shorts from long videos, and sorts each into a topic.
+Deleted and private videos move to the "hidden" list (ids only, no titles), so
+visitors never see them. A video that is public again comes back by itself.
 Docs: every file dropped into docs/ becomes a download on the site. Titles
 and one-line descriptions live in docs-info.json (filled in for new files).
 """
 import json, re, sys, os, datetime, urllib.request, urllib.error, xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -72,7 +75,7 @@ def load_videos():
     return vids
 
 
-def add_new_uploads(vids):
+def add_new_uploads(vids, skip=frozenset()):
     url = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
     try:
         xml = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
@@ -80,7 +83,7 @@ def add_new_uploads(vids):
         print("Could not reach YouTube, kept the current video list:", e)
         return [], vids
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-    known = {v["id"] for v in vids}
+    known = {v["id"] for v in vids} | skip
     new = []
     for e in ET.fromstring(xml).findall("a:entry", ns):
         vid = e.find("yt:videoId", ns).text
@@ -91,6 +94,39 @@ def add_new_uploads(vids):
     for v in new:
         print(f"  new {v['type']}: {clean(v['raw'])}")
     return new, new + vids  # RSS is newest first, so new uploads go to the top
+
+
+def status(vid):
+    """(True, title) if anyone can watch it, (False, None) if deleted or private, (None, None) if unsure."""
+    url = f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={vid}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=15) as r:
+            return True, json.load(r).get("title")
+    except urllib.error.HTTPError as e:
+        return (False, None) if e.code in (401, 403, 404) else (None, None)
+    except Exception:
+        return None, None
+
+
+def split_hidden(vids, hidden):
+    """Return (videos people can watch, hidden ones), keeping things as they are when YouTube gives no clear answer."""
+    with ThreadPoolExecutor(6) as pool:
+        now = list(pool.map(lambda v: status(v["id"]), vids))
+        was = list(pool.map(lambda v: status(v["id"]), hidden))
+    gone = [v for v, (ok, _) in zip(vids, now) if ok is False]
+    if len(gone) > max(5, len(vids) * .5):  # YouTube is probably blocking us, not half the channel
+        print(f"  {len(gone)} of {len(vids)} videos look gone at once, so nothing was hidden. Check by hand.")
+        gone = []
+    ids = {v["id"] for v in gone}
+    back = [{**v, "raw": t} for v, (ok, t) in zip(hidden, was) if ok and t]
+    back_ids = {v["id"] for v in back}
+    for v in gone:
+        print("  hidden (deleted or private):", v["id"])
+    for v in back:
+        print("  public again:", v["raw"])
+    keep = [v for v in vids if v["id"] not in ids] + back
+    off = [v for v in hidden if v["id"] not in back_ids] + [{k: x for k, x in v.items() if k not in ("raw", "title")} for v in gone]
+    return keep, off
 
 
 def build_docs():
@@ -117,13 +153,15 @@ def build_docs():
 def main():
     if "--docs" not in sys.argv:
         old = json.loads((ROOT / "videos.json").read_text()) if (ROOT / "videos.json").exists() else {}
-        new, vids = add_new_uploads(load_videos())
+        hidden = old.get("hidden", [])
+        new, vids = add_new_uploads(load_videos(), {v["id"] for v in hidden})
+        vids, hidden = split_hidden(vids, hidden)
         for v in vids:
             v["title"] = clean(v["raw"])
             v.setdefault("topic", topic(v["raw"]))
         out = {"channel": "https://www.youtube.com/@the_saltedsugar",
                "topics": [{"key": k, "label": l} for k, l, _ in TOPICS],
-               "updated": datetime.date.today().isoformat() if new or not old else old.get("updated"), "videos": vids}
+               "updated": datetime.date.today().isoformat() if new or not old else old.get("updated"), "videos": vids, "hidden": hidden}
         (ROOT / "videos.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
         counts = {}
         for v in vids:

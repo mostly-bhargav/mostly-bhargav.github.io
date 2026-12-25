@@ -2,372 +2,307 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Salted Sugar</title>
-<meta name="description" content="The Salted Sugar by Bhargav: tech, career and life in the UK. Every video on UK visas and ILR, jobs, money and YouTube and AI tips, plus free guides to download.">
+<meta name="description" content="UK life without the sugar-coating. Videos by Bhargav on UK visas and ILR, jobs and money, plus free guides.">
 <meta property="og:title" content="The Salted Sugar">
-<meta property="og:description" content="Tech, career and life in the UK: every video plus free guides to download.">
-<meta property="og:image" content="https://mostly-bhargav.github.io/img/banner.jpg">
+<meta property="og:description" content="UK life without the sugar-coating: visas, jobs, money and AI, in Hindi and English.">
+<meta property="og:image" content="https://mostly-bhargav.github.io/img/share.jpg">
 <meta property="og:url" content="https://mostly-bhargav.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060a17">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070B18;--bg2:#0B1226;--bg3:#111A36;--line:#1E2A4F;--ink:#F2F6FF;--mut:#9FB0D6;--blue:#3B82F6;--cyan:#22D3EE;--ind:#6366F1;--grad:linear-gradient(90deg,#22D3EE,#3B82F6 55%,#6366F1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
-.band{padding-block:clamp(56px,8vw,104px)}
-.alt{background:var(--bg2);border-block:1px solid var(--line)}
-h1,h2,h3{line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(30px,4.4vw,46px)}
-.kick{display:block;color:var(--cyan);font-weight:600;font-size:14px;margin-bottom:10px}
-.head{text-align:center;max-width:680px;margin:0 auto 40px}
-.head p{color:var(--mut);margin:12px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #ffffff38;background:#ffffff10;backdrop-filter:blur(6px);text-decoration:none;font-weight:600;cursor:pointer;white-space:nowrap;transition:translate .2s,background .2s}
-.btn:hover{translate:0 -2px;background:#ffffff1c}
-.btn svg{width:18px;height:18px;flex:none}
-.btn.red{background:#E5252A;border-color:#E5252A}
-.btn.pri{background:var(--grad);border:0;color:#04101f}
-.btn.ghost{background:var(--bg3);border-color:var(--line)}
+:root{--night:#060a17;--ink:#0b1020;--soft:#5a6278;--paper:#fff;--mist:#f2f4f8;--blue:#1763ea;--gut:max(22px,5vw);color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{font:17px/1.5 "Inter Tight",-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:inherit}
+:focus-visible{outline:3px solid #5aa2ff;outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(36px,5.6vw,72px);letter-spacing:-.035em}
+p{text-wrap:pretty}
+.wrap{max-width:1240px;margin:auto;padding-inline:var(--gut)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:99px;font-weight:500;background:var(--blue);color:#fff;transition:background .2s,transform .2s}
+.pill:hover{background:#0f52c9}.pill:active{transform:scale(.97)}
+.pill.line{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.pill.line:hover{background:#8aa0d030}
+.more{color:var(--blue);font-weight:500;display:inline-flex;align-items:center;min-height:44px}.more::after{content:"›";margin-left:.3em;font-size:1.25em;line-height:1;transition:transform .2s}.more:hover::after{transform:translateX(4px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:10px;z-index:50;background:#fff;padding:10px 16px}
 
-/* hero */
-.hero{position:relative;isolation:isolate;min-height:min(92vh,860px);display:grid;place-items:center;text-align:center;padding:72px 0 56px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/skyline.svg) center bottom/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#070B1866,#070B1833 40%,#070B18f0 92%)}
-.avatar{width:clamp(132px,16vw,176px);aspect-ratio:1;margin:0 auto 22px;border-radius:50%;padding:5px;background:var(--grad);box-shadow:0 18px 60px -10px #3B82F6aa}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
-.hero h1{font-size:clamp(40px,6.4vw,68px)}
-.hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:clamp(17px,2vw,21px);color:#DCE6FF;margin:10px 0 6px}
-.meta{color:var(--mut);font-size:15px}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0 40px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid #ffffff2e;background:#0B1226b3;font-size:14px;color:#DCE6FF;margin-bottom:16px}
-.pill svg{width:16px;height:16px;stroke:var(--cyan)}
-.cover{font-size:clamp(22px,3vw,30px);margin-bottom:22px}
-.topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin:0 auto}
-.topics a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid #ffffff26;background:#0B1226cc;text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s,translate .2s}
-.topics a:hover{border-color:var(--blue);translate:0 -2px}
-.topics i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;background:#060a17eb;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+nav .wrap{display:flex;align-items:center;height:56px;gap:30px}
+nav a{font-size:15px;display:flex;align-items:center;min-height:44px;opacity:.85}nav a:hover{opacity:1}
+nav .brand{font-weight:600;font-size:17px;gap:9px;margin-right:auto;opacity:1;white-space:nowrap}nav .brand svg{width:22px}
+nav .sub{background:#fff;color:#060a17;min-height:34px;padding:0 15px;border-radius:99px;font-weight:500;opacity:1}
 
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
-.photo{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
-.photo .stat{position:absolute;left:16px;bottom:16px;padding:12px 18px;border-radius:16px;background:#070B18e0;border:1px solid var(--line)}
-.photo .stat b{display:block;font-size:30px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.photo .stat span{font-size:13px;color:var(--mut)}
-.about h2{margin-bottom:18px}
-.about p{color:#C9D5F2;margin:0 0 14px;max-width:62ch}
-.plat{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.plat li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
-.plat i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--c)}
-.plat b{color:var(--ink)}
-.plat span{color:var(--mut)}
-@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px;margin:0 auto;width:100%}}
+/* The scroll film */
+.film{--glow:#3b9dff;position:relative;background:var(--night);color:#fff}
+.track{position:absolute;inset:0}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 62% 58%,var(--glow),transparent 70%);opacity:.42}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage img{display:none}.flat .stage img{display:block;position:absolute;left:50%;top:60%;width:220px;transform:translate(-50%,-50%)}
+.chapter{position:relative;height:150vh;pointer-events:none}
+.chapter>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:var(--o,1)}
+.chapter>div>*{pointer-events:auto}
+.chapter h2{max-width:7.6em;font-size:clamp(40px,6vw,86px)}
+.chapter p{font-size:clamp(18px,1.6vw,22px);color:#c3cde6;max-width:22em;margin:20px 0 26px}
+.chapter .now{display:flex;gap:14px;align-items:center;margin-bottom:18px;max-width:430px;color:#fff;line-height:1.3;font-weight:500}
+.chapter .now img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.chapter .now small{display:block;color:#a9b6d6;font-weight:400;font-size:14px}
+.chapter .now span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chapter .more{color:#8fc0ff}
+.first>div{align-items:center;justify-content:flex-start;text-align:center;padding-top:clamp(92px,14vh,150px)}
+.first h1{font-size:clamp(50px,9vw,132px);letter-spacing:-.05em;line-height:.95}
+.first p{color:#d6def2;margin:18px 0 22px;font-size:clamp(19px,2vw,26px)}
+.first .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.last{height:115vh}
 
-/* videos */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 20px}
-.card{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}
-.thumb{position:relative;border-radius:16px;overflow:hidden;background:var(--bg3);border:1px solid var(--line)}
-.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:scale .3s}
-.card:hover .thumb img{scale:1.04}
-.play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 30px #3B82F680;opacity:0;transition:opacity .2s,scale .2s}
-.play svg{width:20px;height:20px;margin-left:3px;fill:#04101f}
-.card:hover .play,.card:focus-visible .play{opacity:1}
-.dur{position:absolute;right:8px;bottom:8px;background:#000c;padding:2px 7px;border-radius:6px;font-size:13px;font-weight:600}
-.new{position:absolute;left:10px;top:10px;background:var(--grad);color:#04101f;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.card h3{font-size:16px;font-weight:600;line-height:1.35;margin:12px 2px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tag{font-size:13px;color:var(--mut);margin-left:2px;display:inline-flex;align-items:center;gap:6px}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-.center{text-align:center;margin-top:36px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 26px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);cursor:pointer;font-weight:500}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs button span{opacity:.6;margin-left:4px}
-.search{position:relative;flex:1 1 240px;max-width:340px}
-.search input{width:100%;min-height:44px;font-size:16px;padding:0 16px 0 42px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
-.search svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--mut)}
-.empty{padding:36px;border:1px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center;grid-column:1/-1}
-#library[hidden],#showAll[hidden]{display:none}
+/* Newest video */
+.newest{padding-block:clamp(80px,11vw,160px) clamp(56px,8vw,110px);text-align:center}
+.newest h2{margin-bottom:36px}
+.screen{display:block;position:relative;width:100%;max-width:1500px;margin:auto;aspect-ratio:16/9;overflow:hidden;background:#dfe5f0;border-radius:var(--r,32px);transform:scale(var(--s,1))}
+.screen img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:#ffffffe8;display:grid;place-items:center;transition:transform .25s}
+.play svg{width:34px;margin-left:6px}.screen:hover .play{transform:scale(1.08)}
+.newest h3{font-size:clamp(22px,2.6vw,34px);max-width:26em;margin:32px auto 0;line-height:1.18}
 
-/* topic playlists */
-.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
-.list{display:block;text-align:left;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden;cursor:pointer;transition:border-color .2s,translate .2s;width:100%}
-.list:hover{border-color:var(--c);translate:0 -3px}
-.list .stack{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/9;background:var(--bg3)}
-.list .stack img{width:100%;height:100%;object-fit:cover}
-.list .stack img:first-child{grid-row:1/3}
-.list div.t{padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.list b{font-size:17px;display:flex;align-items:center;gap:8px}
-.list b i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.list span{color:var(--mut);font-size:14px;white-space:nowrap}
+/* Library */
+.lib{background:var(--mist);padding-block:clamp(72px,9vw,130px)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:34px 0 30px}
+.seg{display:flex;background:#dfe4ee;border-radius:99px;padding:4px}.seg button{min-height:44px;padding:0 20px;border-radius:99px;font-weight:500}
+.seg [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0b102026}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;min-height:44px;padding:0 14px;color:var(--soft);font-weight:500;border-radius:99px}
+.tabs [aria-pressed=true]{color:#fff;background:var(--ink)}
+.bar input{margin-left:auto;width:230px;min-height:46px;border:0;border-radius:99px;background:#fff;padding:0 20px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+.card{display:block}.card .pic{display:block;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#d6dce8}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.045)}
+.card .len{position:absolute;right:10px;bottom:10px;background:#060a17d9;color:#fff;font-size:13px;padding:2px 8px;border-radius:7px}
+.card b{display:block;font-weight:600;font-size:18px;line-height:1.28;margin-top:14px;letter-spacing:-.01em}.card small{color:var(--soft);font-size:15px}
+.grid.tall{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 16px}.tall .pic{aspect-ratio:9/14}.tall .card b,.tall b{font-size:16px}
+.tall .pic img{object-position:center}
+.none{grid-column:1/-1;color:var(--soft)}
+.mid{text-align:center;margin-top:44px}
 
-/* shorts */
-.rowhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-.rowhead p{color:var(--mut);margin:10px 0 0}
-.arrows{display:flex;gap:8px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);cursor:pointer;display:grid;place-items:center}
-.arrows svg{width:18px;height:18px;stroke:var(--ink)}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
-.rail>.card{flex:0 0 clamp(150px,17vw,190px);scroll-snap-align:start}
-.rail .thumb img{aspect-ratio:9/16}
-.rail .card h3{font-size:14px}
+/* Story */
+.story{padding-block:clamp(90px,12vw,180px)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:start}
+.say{font-size:clamp(32px,4.5vw,62px);font-weight:600;letter-spacing:-.035em;line-height:1.12}
+.say span{color:#7a8296;transition:color .35s}.say .on{color:var(--ink)}
+.story figure{position:sticky;top:96px}.story figure img{border-radius:32px;width:100%}
+.story figcaption{margin-top:16px;color:var(--soft)}
 
-/* store */
-.store{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
-.prod{display:flex;gap:18px;padding:18px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
-.prod .cov{flex:none;width:104px;aspect-ratio:3/4;border-radius:12px;background:linear-gradient(160deg,#16245A,#070B18);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:8px;font-weight:700;font-size:13px;line-height:1.2}
-.prod .cov small{display:block;color:var(--cyan);font-size:11px;margin-bottom:6px}
-.prod h3{font-size:18px}
-.prod p{margin:6px 0 12px;color:var(--mut);font-size:15px}
-.prod .price{font-weight:700;margin-bottom:12px}
-.prod .btn{min-height:42px;padding:0 18px}
-.soon{border-style:dashed;border-color:#3B82F666}
-.prod .cov.img{aspect-ratio:1;padding:0;overflow:hidden;background:none}
-.prod .cov.img img{width:100%;height:100%;object-fit:cover;display:block}
+/* Guides */
+.shop{background:var(--mist);padding-block:clamp(72px,9vw,130px)}
+.shop h2{margin-bottom:40px}
+.book{background:var(--night);color:#fff;border-radius:32px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;min-height:560px}
+.book>div:first-child{padding:clamp(30px,5vw,72px)}
+.book h3{font-size:clamp(32px,4vw,54px)}.book p{color:#c3cde6;margin:18px 0 26px;max-width:32em}
+.model{perspective:1500px;display:grid;place-items:center;padding:50px 20px;height:100%;background:radial-gradient(closest-side,#1b4fa8,transparent)}
+.vol{position:relative;width:min(300px,62%);transform-style:preserve-3d;transform:rotateY(var(--ry,-28deg)) rotateX(6deg)}
+.vol img{border-radius:3px 8px 8px 3px;width:100%}
+.vol::before{content:"";position:absolute;top:1%;bottom:1%;right:0;width:26px;background:repeating-linear-gradient(90deg,#f4f6fb 0 2px,#c9d1e0 2px 3px);transform:translateX(13px) translateZ(-13px) rotateY(90deg)}
+.vol::after{content:"";position:absolute;inset:0;background:#0d1a3b;border-radius:3px 8px 8px 3px;transform:translateZ(-26px)}
+.vol .spine{position:absolute;top:0;bottom:0;left:0;width:26px;background:#122552;transform:translateX(-13px) translateZ(-13px) rotateY(-90deg)}
+.goods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:22px}
+.good{grid-column:span 2;background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.good.big{grid-column:span 3}
+.good>img{width:100%;aspect-ratio:1;object-fit:cover}
+.good.big{flex-direction:row}.good.big>img{width:44%;aspect-ratio:auto}
+.good>div{padding:26px 26px 22px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.good h3{font-size:24px;line-height:1.15}.good p{color:var(--soft);font-size:16px;margin:10px 0 14px}.good .more{margin-top:auto}
 
-/* contact */
-.contact{text-align:center;max-width:720px;margin:0 auto}
-.contact p{color:var(--mut);margin:14px auto 28px}
-.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.socials a{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:600;transition:border-color .2s}
-.socials a:hover{border-color:var(--blue)}
-.socials .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
-.socials .ic svg{width:18px;height:18px}
+footer{background:var(--night);color:#fff;padding-block:clamp(80px,10vw,150px) 40px}
+footer h2{font-size:clamp(44px,8vw,116px);max-width:9em}
+footer .acts{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 clamp(70px,9vw,130px)}
+footer .end{display:flex;flex-wrap:wrap;gap:8px 28px;color:#a9b6d6;font-size:15px}footer .end span{margin-right:auto}footer .end a:hover{color:#fff}
 
-footer{border-top:1px solid var(--line);padding-block:30px;color:var(--mut);font-size:14px;text-align:center}
-footer b{color:var(--ink)}
+dialog{border:0;padding:0;margin:auto;background:#000;color:#fff;border-radius:22px;width:min(1100px,94vw);overflow:hidden}
+dialog.up{width:min(420px,92vw,calc((100vh - 130px)*.5625))}
+dialog::backdrop{background:#060a17e0}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}dialog.up iframe{aspect-ratio:9/16}
+dialog div{display:flex;align-items:center;gap:16px;padding:8px 10px 8px 20px}dialog a{margin-right:auto;font-size:15px;min-height:44px;display:flex;align-items:center}
+dialog button{min-height:40px;padding:0 18px;border-radius:99px;background:#ffffff24}
 
-/* player */
-dialog{padding:0;border:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:var(--ink)}
-dialog.vert{max-width:min(420px,92vw)}
-dialog::backdrop{background:#020510e6}
-.frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
-dialog.vert .frame{aspect-ratio:9/16;max-height:82vh;margin:0 auto}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.dhead h3{font-size:17px;font-weight:600}
-.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);cursor:pointer;font-size:22px;line-height:1}
-.dfoot{margin-top:10px;font-size:14px}
-.dfoot a{color:var(--cyan)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:820px){
+ nav .hide{display:none}nav .wrap{gap:18px}
+ .chapter:not(.first)>div{justify-content:flex-end;padding-bottom:max(34px,env(safe-area-inset-bottom))}
+ .chapter p{margin:12px 0 18px}.chapter .now{margin-bottom:8px}
+ .stage::before{background:radial-gradient(90% 45% at 50% 42%,var(--glow),transparent 70%)}
+ .grid{grid-template-columns:1fr 1fr;gap:26px 14px}.grid.tall{grid-template-columns:1fr 1fr}
+ .card b{font-size:16px}.bar input{margin:0;width:100%}
+ .story .wrap{grid-template-columns:1fr}.story figure{position:static}
+ .book{grid-template-columns:1fr}.model{min-height:400px;order:-1}
+ .good,.good.big{grid-column:span 6;flex-direction:row}.good>img,.good.big>img{width:36%;aspect-ratio:1;align-self:flex-start;border-radius:16px;margin:18px 0 18px 18px}.good>div{padding:20px 20px 14px}.good h3{font-size:20px}
+ .screen{--r:20px}.play{width:66px;height:66px}.play svg{width:24px;margin-left:4px}
+}
+@media(max-width:520px){.grid:not(.tall){grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.screen{transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#videos">Skip to videos</a>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3b9dff" d="M12 1.5 21.5 7 12 12.500 2.500 7z"/><path fill="#fff" d="M2.500 7 12 12.500v10L2.500 17z"/><path fill="#cfdcf5" d="M21.500 7 12 12.500v10l9.500-5.500z"/></svg>The Salted Sugar</a>
+  <a class="hide" href="#videos">Videos</a><a class="hide" href="#story">My story</a><a href="#guides">Guides</a>
+  <a class="sub" href="https://www.youtube.com/@the_saltedsugar?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+</div></nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="avatar"><img src="img/me.jpg" alt="Bhargav, creator of The Salted Sugar"></div>
-    <h1>The Salted <b>Sugar</b></h1>
-    <p class="role">Tech, career &amp; life in the UK</p>
-    <p class="meta" id="meta">by Bhargav · Hindi &amp; English</p>
-    <div class="cta">
-      <a class="btn red" href="https://www.youtube.com/@the_saltedsugar?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Subscribe</a>
-      <a class="btn" href="https://www.instagram.com/mostly_bhargav" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
-      <a class="btn" href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Store</a>
-      <a class="btn" href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>Free guides</a>
-    </div>
-    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.5 9.2l5.9-.9z"/></svg>What I talk about</span>
-    <h2 class="cover">Real answers for Indians in the UK</h2>
-    <div class="topics" id="heroTopics"></div>
-  </div>
-</header>
-
-<section class="band" id="about">
-  <div class="wrap about">
-    <div class="photo"><img src="img/about.jpg" alt="Bhargav at his desk"><div class="stat"><b id="vidCount">81+</b><span>videos and counting</span></div></div>
-    <div>
-      <span class="kick">About me</span>
-      <h2>Hey, I'm Bhargav</h2>
-      <p>An Indian living in the UK, building a career and a life here one step at a time.</p>
-      <p>I came on a dependant visa, applied to 200+ jobs and sat through 11 failed interviews before landing a visa-sponsored job in my field. Everything I learned the hard way goes into The Salted Sugar.</p>
-      <p>I talk about UK visa and ILR rules, job hunting and sponsorship, saving money in pounds, and how I grow on YouTube with AI, without the sugar-coating. In Hindi and English.</p>
-      <p>Whether you live in the UK, are planning the move, or are just curious what life here really looks like, you're in the right place.</p>
-      <ul class="plat">
-        <li style="--c:#E5252A"><i></i><div><b>The Salted Sugar on YouTube</b> <span>· UK visas, jobs, money and creator tips</span></div></li>
-        <li style="--c:#22D3EE"><i></i><div><b>The Salted Sugar Shorts</b> <span>· quick one-minute answers</span></div></li>
-        <li style="--c:#D62976"><i></i><div><b>Instagram @mostly_bhargav</b> <span>· reels and everyday UK life</span></div></li>
-      </ul>
-    </div>
-  </div>
+<main id="top">
+<section class="film">
+  <div class="track" aria-hidden="true"><div class="stage"><canvas id="sugar"></canvas><img src="img/logo.png" alt=""></div></div>
+  <div class="chapter first"><div class="wrap">
+    <h1>The Salted Sugar</h1>
+    <p>UK life, without the sugar-coating.</p>
+    <div class="acts"><a class="pill" href="#videos">Watch the videos</a><a class="pill line" href="#guides">Get free guides</a></div>
+  </div></div>
+  <div class="chapter" data-t="visa"><div class="wrap">
+    <h2>Visas change. Stay ready.</h2><p>New UK visa and ILR rules, explained in simple Hindi and English.</p>
+  </div></div>
+  <div class="chapter" data-t="jobs"><div class="wrap">
+    <h2>Find the job that sponsors you.</h2><p>The CVs, searches and interview answers behind my own sponsored job.</p>
+  </div></div>
+  <div class="chapter" data-t="money"><div class="wrap">
+    <h2>Make every pound count.</h2><p>Rent, groceries, savings and salaries, with the real numbers.</p>
+  </div></div>
+  <div class="chapter last" data-t="creator"><div class="wrap">
+    <h2>Make better videos with AI.</h2><p>The free editing skill and Instagram guide from my reels.</p>
+    <a class="more" href="#goods">Get them free</a>
+  </div></div>
 </section>
 
-<section class="band alt" id="videos">
-  <div class="wrap">
-    <div class="head"><span class="kick">Fresh content</span><h2>Latest videos</h2></div>
-    <div class="grid" id="latest"></div>
-    <div class="center"><button class="btn ghost" type="button" id="showAll">View all videos</button></div>
-    <div id="library" hidden>
-      <div class="head" style="margin-top:72px"><span class="kick">Full library</span><h2>All videos</h2></div>
-      <div class="bar">
-        <div class="tabs" id="tabs" role="group" aria-label="Filter by topic"></div>
-        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search videos, e.g. ILR" aria-label="Search videos"></label>
-      </div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </div>
+<section class="newest"><div class="wrap"><h2>Just out</h2></div>
+  <div style="padding-inline:var(--gut)"><button class="screen" id="newest" type="button" aria-label="Play the newest video"></button></div>
+  <div class="wrap"><h3 id="newestT"></h3></div>
 </section>
 
-<section class="band" id="topics">
-  <div class="wrap">
-    <div class="head"><span class="kick">Explore with me</span><h2>Watch by topic</h2><p>Pick a topic to see every video and Short on it.</p></div>
-    <div class="lists" id="lists"></div>
+<section class="lib" id="videos"><div class="wrap">
+  <h2 id="libT">Every video, in one place</h2>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Video length"><button type="button" data-kind="long">Videos</button><button type="button" data-kind="short">Shorts</button></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Topic"></div>
+    <input id="q" type="search" placeholder="Search, e.g. ILR" aria-label="Search videos">
   </div>
-</section>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="mid"><button class="pill" id="all" type="button">Show all</button></div>
+</div></section>
 
-<section class="band alt" id="shorts">
-  <div class="wrap">
-    <div class="rowhead">
-      <div><span class="kick">In a minute</span><h2>Shorts</h2><p id="shortsLede">Quick one-minute answers.</p></div>
-      <div class="arrows"><button type="button" id="prev" aria-label="Previous Shorts"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="next" aria-label="Next Shorts"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></div>
-    </div>
-    <div class="rail" id="rail"></div>
-  </div>
-</section>
+<section class="story" id="story"><div class="wrap">
+  <p class="say" id="say">I came to the UK to study for my Master's in chemistry. I applied for more than 200 jobs. I failed 11 interviews. Then I got a full-time job in my field. Now I share everything I learned the hard way.</p>
+  <figure><img src="img/bhargav.jpg" width="909" height="1214" loading="lazy" alt="Bhargav at his desk in a black hoodie and glasses"><figcaption>Bhargav, creator of The Salted Sugar</figcaption></figure>
+</div></section>
 
-<section class="band" id="store">
-  <div class="wrap">
-    <div class="head"><span class="kick">Guides &amp; help</span><h2>Store &amp; free downloads</h2><p>Checklists and guides from the videos, plus one-to-one help for your UK journey.</p></div>
-    <div class="store" id="storeGrid"></div>
-  </div>
-</section>
+<section class="shop" id="guides"><div class="wrap">
+  <h2>Guides and one-to-one help</h2>
+  <article class="book"><div><h3>India to a UK sponsored job</h3>
+    <p>The complete playbook. 39 pages on choosing a course, IELTS, visa money, a UK CV, finding sponsors and 12 model interview answers.</p>
+    <a class="pill" href="https://shop.beacons.ai/mostly_bhargav/2c1e1e13-0887-429e-a0fd-397d679a0141" target="_blank" rel="noopener">Buy for £2.99</a></div>
+    <div class="model"><div class="vol" id="vol"><i class="spine"></i><img src="img/book.png" alt="Cover of the playbook" loading="lazy"></div></div>
+  </article>
+  <div class="goods" id="goods"></div>
+</div></section>
+</main>
 
-<section class="band alt" id="contact">
-  <div class="wrap contact">
-    <span class="kick">Get in touch</span>
-    <h2>Let's collaborate</h2>
-    <p>For brand collaborations, questions or just to say hello, message me on Instagram or find every link on my page.</p>
-    <div class="socials" id="socials"></div>
-  </div>
-</section>
+<footer><div class="wrap">
+  <h2>Come along for the next one.</h2>
+  <div class="acts"><a class="pill" href="https://www.youtube.com/@the_saltedsugar?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><a class="pill line" href="https://www.instagram.com/mostly_bhargav" target="_blank" rel="noopener">Follow on Instagram</a></div>
+  <div class="end"><span>© <i id="yr" style="font-style:normal"></i> The Salted Sugar</span><a href="https://beacons.ai/mostly_bhargav" target="_blank" rel="noopener">All links</a><a href="https://www.instagram.com/mostly_bhargav" target="_blank" rel="noopener">Work with me</a></div>
+</div></footer>
 
-<footer><b>The Salted Sugar</b> · Tech, career &amp; life in the UK<br>© <span id="yr"></span> The Salted Sugar</footer>
-
-<dialog id="player" aria-label="Video player">
-  <div class="dhead"><h3 id="ptitle"></h3><button class="x" type="button" id="pclose" aria-label="Close video">×</button></div>
-  <div class="frame" id="pframe"></div>
-  <div class="dfoot"><a id="plink" href="#" target="_blank" rel="noopener">Watch on YouTube</a></div>
-</dialog>
+<dialog id="player" aria-label="Video player"><section id="frame"></section><div><a id="yt" target="_blank" rel="noopener">Watch on YouTube</a><button type="button" id="shut">Close</button></div></dialog>
 
 <script>
-const STORE_URL = 'https://beacons.ai/mostly_bhargav';
 {
-// Social links: edit here. A link left empty is hidden.
-const SOCIAL = [
-  {name:'YouTube', url:'https://www.youtube.com/@the_saltedsugar', bg:'#E5252A', svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>'},
-  {name:'Instagram', url:'https://www.instagram.com/mostly_bhargav', bg:'linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)', svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>'},
-  {name:'Facebook', url:'', bg:'#1877F2', svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>'},
-  {name:'All links', url:'https://beacons.ai/mostly_bhargav', bg:'#F2F6FF', svg:'<svg viewBox="0 0 24 24" fill="#070B18"><circle cx="7" cy="7" r="3.2"/><circle cx="16.5" cy="6" r="2.4"/><circle cx="8.5" cy="16.5" r="2.6"/><circle cx="16.5" cy="15.5" r="3.6"/></svg>'},
+const SHOP = 'https://shop.beacons.ai/mostly_bhargav/';
+// Everything under the playbook. Edit names, prices and links here.
+const GOODS = [
+  {big: 1, img: 'career-call-full', name: '1:1 career call', text: 'Your course, your field and a realistic plan to a sponsored job. 30 minutes on video.', go: 'Book for £19', url: SHOP + '5a9a9395-e703-407b-8342-d685a5b0fd9f'},
+  {big: 1, img: 'cv-review-full', name: '1:1 CV review', text: 'We go through your CV line by line and fix the weakest parts. 30 minutes on video.', go: 'Book for £15', url: SHOP + '30249d54-3ed8-4a89-8c79-c24d25ccb2c9'},
+  {img: 'free-guide', name: 'UK journey starter guide', text: 'The 8 steps from India to a UK sponsored job, in 6 pages.', go: 'Get it free', url: SHOP + 'f4447a5b-3c11-464e-98bd-f69ea6d48d77'},
+  {img: 'skill', name: '2027 Claude editing skill', text: 'Teach Claude your editing style, then let it edit your clips.', go: 'Get it free', url: SHOP + '684a6b9a-9929-48ee-bd6f-b77671637d89'},
+  {img: 'insta', name: 'Connect Instagram to Claude', text: 'A step-by-step guide with the full prompt.', go: 'Get it free', url: SHOP + '08785b48-8994-4fcc-b98e-15bdccd6d180'},
 ];
-// Store products: add paid guides and 1:1 calls here once they exist on Beacons.
-// {title, text, price, url, label:'Buy now', tag:'Guide'}
-const PRODUCTS = [
-  {title: 'India to a UK sponsored job: the complete playbook', price: '£2.99 · 39-page PDF', tag: 'Full guide', img: 'img/products/playbook.jpg', label: 'Buy the playbook', url: 'https://shop.beacons.ai/mostly_bhargav/2c1e1e13-0887-429e-a0fd-397d679a0141',
-   text: 'Every step in detail: course and university choice, IELTS plan, CAS and visa money, UK CV with templates, the sponsor-list method, 12 STAR model answers, payslips, budgeting and 30 ways to save.'},
-  {title: '1:1 Career guidance call', price: '£19 · 30-minute video call', tag: '1:1 call', img: 'img/products/career-call-full.jpg', label: 'Book a call', url: 'https://shop.beacons.ai/mostly_bhargav/5a9a9395-e703-407b-8342-d685a5b0fd9f',
-   text: 'Course and university choice, which jobs fit your background, and a realistic plan to a sponsored job in your field.'},
-  {title: '1:1 CV review call', price: '£15 · 30-minute video call', tag: '1:1 call', img: 'img/products/cv-review-full.jpg', label: 'Book a review', url: 'https://shop.beacons.ai/mostly_bhargav/30249d54-3ed8-4a89-8c79-c24d25ccb2c9',
-   text: 'I go through your CV line by line, rewrite your weakest bullets with you and tune it for UK recruiters and applicant tracking systems.'},
-];
-
-const COLORS = {visa:'#22D3EE', jobs:'#3B82F6', money:'#34D399', creator:'#A78BFA', fun:'#F472B6'};
-
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
-const thumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
-let V = [], T = [], topic = 'all', q = '';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const pic = (id, f = 'hqdefault') => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${f}.jpg`;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let V = [], T = [], kind = 'long', topic = 'all', q = '', open = false;
 
 $('#yr').textContent = new Date().getFullYear();
-$('#socials').innerHTML = SOCIAL.filter(s => s.url).map(s =>
-  `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="ic" style="background:${s.bg}">${s.svg}</span>${esc(s.name)}</a>`).join('');
+$('#goods').innerHTML = GOODS.map(g => `<article class="good${g.big ? ' big' : ''}"><img loading="lazy" src="img/products/${g.img}.jpg" alt=""><div><h3>${g.name}</h3><p>${g.text}</p><a class="more" href="${g.url}" target="_blank" rel="noopener" aria-label="${g.go}: ${g.name}">${g.go}</a></div></article>`).join('');
 
-const label = k => (T.find(t => t.key === k) || {}).label || '';
-const card = (v, isNew) => `<button type="button" class="card" data-id="${esc(v.id)}">
-  <div class="thumb"><img loading="lazy" src="${thumb(v.id)}" alt="">${PLAY}${isNew ? '<span class="new">New</span>' : ''}${v.length ? `<span class="dur">${esc(v.length)}</span>` : ''}</div>
-  <h3>${esc(v.title)}</h3><span class="tag" style="--c:${COLORS[v.topic] || '#9FB0D6'}"><i></i>${esc(label(v.topic))}</span></button>`;
-const match = v => (topic === 'all' || v.topic === topic) && (!q || v.title.toLowerCase().includes(q));
+// Files dropped into docs/ (see HOW-TO.md) appear after the guides above.
+fetch('docs.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+  for (const x of d.docs || []) if (x.file !== 'docs/uk-journey-starter-guide.pdf')
+    $('#goods').insertAdjacentHTML('beforeend', `<article class="good">${x.image ? `<img loading="lazy" src="${esc(x.image)}" alt="">` : ''}<div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><a class="more" href="${esc(x.file)}" download aria-label="Download ${esc(x.title)}">Download free</a></div></article>`);
+}).catch(() => {});
 
-function render() {
-  const longs = V.filter(v => v.type === 'long' && match(v));
-  const shorts = V.filter(v => v.type === 'short' && match(v));
-  $('#grid').innerHTML = longs.length ? longs.map(v => card(v)).join('') : '<p class="empty">No long videos on this yet. The Shorts below may have it.</p>';
-  $('#rail').innerHTML = shorts.length ? shorts.map(v => card(v)).join('') : '<p class="empty">No Shorts match.</p>';
-  $('#shortsLede').textContent = `${shorts.length} quick one-minute answers${topic === 'all' && !q ? '' : ' on ' + (label(topic) || 'this search')}.`;
-  $('#rail').scrollTo({left: 0});
-  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-pressed', b.dataset.k === topic);
+function list() {
+  const all = V.filter(v => v.type === kind && (topic === 'all' || v.topic === topic) && (!q || v.title.toLowerCase().includes(q)));
+  const max = kind === 'long' ? 6 : 10, show = open ? all : all.slice(0, max);
+  $('#grid').classList.toggle('tall', kind === 'short');
+  $('#grid').innerHTML = show.map(v => `<button class="card" type="button" data-id="${esc(v.id)}"><span class="pic"><img loading="lazy" src="${pic(v.id)}" alt="">${v.length ? `<span class="len">${esc(v.length)}</span>` : ''}</span><b>${esc(v.title)}</b><small>${esc((T.find(t => t.key === v.topic) || {}).label)}</small></button>`).join('') || `<p class="none">Nothing here yet. Try ${kind === 'long' ? 'Shorts' : 'Videos'} or another topic.</p>`;
+  $('#all').hidden = all.length <= max || open; $('#all').textContent = `Show all ${all.length}`;
+  $$('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
+  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === topic));
 }
-const showLib = () => { $('#library').hidden = false; $('#showAll').hidden = true; };
-function pick(k) { topic = k; render(); showLib(); $('#library').scrollIntoView({behavior: 'smooth'}); }
-
-function open(id) {
+function play(id) {
   const v = V.find(x => x.id === id); if (!v) return;
-  const d = $('#player');
-  d.classList.toggle('vert', v.type === 'short');
-  $('#ptitle').textContent = v.title;
-  $('#plink').href = v.type === 'short' ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
-  $('#pframe').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  d.showModal();
+  const s = v.type === 'short';
+  $('#player').classList.toggle('up', s);
+  $('#frame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('#yt').href = `https://www.youtube.com/${s ? 'shorts/' : 'watch?v='}${encodeURIComponent(id)}`;
+  $('#player').showModal();
 }
-const close = () => { $('#pframe').innerHTML = ''; $('#player').close(); };
-$('#pclose').addEventListener('click', close);
-$('#player').addEventListener('click', e => { if (e.target === e.currentTarget) close(); });
-$('#player').addEventListener('close', () => { $('#pframe').innerHTML = ''; });
+$('#player').addEventListener('close', () => { $('#frame').innerHTML = ''; });
+$('#player').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$('#shut').addEventListener('click', () => $('#player').close());
+$('#all').addEventListener('click', () => { open = true; list(); });
+$('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); open = false; list(); });
 document.addEventListener('click', e => {
-  const c = e.target.closest('.card'); if (c?.dataset.id) return open(c.dataset.id);
-  const t = e.target.closest('[data-k]'); if (t && !t.closest('#tabs')) { e.preventDefault(); pick(t.dataset.k); }
+  const c = e.target.closest('[data-id]'); if (c) return play(c.dataset.id);
+  const s = e.target.closest('[data-kind]'); if (s) { kind = s.dataset.kind; open = false; return list(); }
+  const k = e.target.closest('[data-k]'); if (k) { topic = k.dataset.k; open = false; if (k.matches('a')) { kind = 'long'; q = $('#q').value = ''; } list(); }
 });
-$('#showAll').addEventListener('click', showLib);
-$('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { topic = b.dataset.k; render(); } });
-const step = dir => { const r = $('#rail'); r.scrollBy({left: dir * r.clientWidth * .8, behavior: 'smooth'}); };
-$('#prev').addEventListener('click', () => step(-1));
-$('#next').addEventListener('click', () => step(1));
-$('#rail').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
 fetch('videos.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
-  V = d.videos; T = d.topics;
-  const longs = V.filter(v => v.type === 'long'), shorts = V.filter(v => v.type === 'short');
-  const count = k => V.filter(v => v.topic === k).length;
-  $('#meta').textContent = `by Bhargav · ${longs.length} videos · ${shorts.length} Shorts · Hindi & English`;
-  $('#vidCount').textContent = V.length + '+';
-  $('#heroTopics').innerHTML = T.filter(t => t.key !== 'fun').map(t =>
-    `<a href="#videos" data-k="${esc(t.key)}" style="--c:${COLORS[t.key]}"><i></i>${esc(t.label)}</a>`).join('');
-  $('#latest').innerHTML = longs.slice(0, 6).map((v, i) => card(v, i < 2)).join('');
-  $('#tabs').innerHTML = `<button type="button" data-k="all">All<span>${V.length}</span></button>` +
-    T.map(t => `<button type="button" data-k="${esc(t.key)}">${esc(t.label)}<span>${count(t.key)}</span></button>`).join('');
-  $('#lists').innerHTML = T.map(t => {
-    const vs = V.filter(v => v.topic === t.key), pics = [...vs.filter(v => v.type === 'long'), ...vs.filter(v => v.type === 'short')].slice(0, 3);
-    return `<button type="button" class="list" data-k="${esc(t.key)}" style="--c:${COLORS[t.key]}"><div class="stack">${pics.map(v => `<img loading="lazy" src="${thumb(v.id)}" alt="">`).join('')}</div>
-      <div class="t"><b><i></i>${esc(t.label)}</b><span>${vs.length} videos</span></div></button>`;
-  }).join('');
-  render();
-}).catch(() => { $('#latest').innerHTML = '<p class="empty">Videos could not load. Watch them all on <a href="https://www.youtube.com/@the_saltedsugar">YouTube</a>.</p>'; });
+  V = d.videos; T = d.topics.filter(t => V.some(v => v.topic === t.key));
+  $('#libT').textContent = `${V.length} videos, in one place`;
+  $('#tabs').innerHTML = [{key: 'all', label: 'All'}, ...T].map(t => `<button type="button" data-k="${esc(t.key)}">${esc(t.label)}</button>`).join('');
+  $$('.chapter[data-t]').forEach(c => {
+    const k = c.dataset.t; if (!V.some(x => x.topic === k)) return;
+    const v = V.find(x => x.topic === k && x.type === 'long'), name = (T.find(t => t.key === k) || {}).label;
+    c.firstElementChild.insertAdjacentHTML('beforeend', (v ? `<button class="now" type="button" data-id="${esc(v.id)}"><img src="${pic(v.id, 'mqdefault')}" alt=""><span><small>Newest</small>${esc(v.title)}</span></button>` : '') + `<a class="more" href="#videos" data-k="${esc(k)}">See all ${esc(name)} videos</a>`);
+  });
+  const n = V.find(v => v.type === 'long'), b = $('#newest'), im = new Image();
+  b.dataset.id = n.id; $('#newestT').textContent = n.title; im.alt = '';
+  im.onload = () => { if (im.naturalWidth < 200 && !im.src.includes('hqdefault')) im.src = pic(n.id); };
+  im.onerror = () => { if (!im.src.includes('hqdefault')) im.src = pic(n.id); };
+  im.src = pic(n.id, 'maxresdefault');
+  b.append(im); b.insertAdjacentHTML('beforeend', '<span class="play"><svg viewBox="0 0 24 24" fill="#060a17"><path d="M5 3l16 9-16 9z"/></svg></span>');
+  list();
+}).catch(() => { $('#grid').innerHTML = '<p class="none">The videos could not load. <a class="more" href="https://www.youtube.com/@the_saltedsugar">Watch on YouTube</a></p>'; $('.newest').hidden = true; $('#all').hidden = true; });
 
-const cov = (img, tag, title) => img ? `<span class="cov img"><img loading="lazy" src="${esc(img)}" alt=""></span>` : `<span class="cov"><span><small>${esc(tag)}</small>${esc(title)}</span></span>`;
-const size = b => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
-fetch('docs.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({docs: []})).then(d => {
-  const docs = (d.docs || []).map(x => `<div class="prod">${cov(x.image, "Free " + x.type, x.title)}<div>
-    <h3>${esc(x.title)}</h3>${x.description ? `<p>${esc(x.description)}</p>` : ''}<div class="price">Free · ${size(x.size)}</div>
-    <a class="btn pri" href="${esc(x.file)}" download>Download</a></div></div>`);
-  const prods = PRODUCTS.map(p => `<div class="prod">${cov(p.img, p.tag || 'Guide', p.title)}<div>
-    <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="price">${esc(p.price)}</div>
-    <a class="btn pri" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label || 'Get it')}</a></div></div>`);
-  const soon = `<div class="prod soon"><span class="cov"><span><small>Coming soon</small>Guides &amp; 1:1 calls</span></span><div>
-    <h3>UK guides and 1:1 calls</h3><p>Free checklists, a step-by-step UK guide and one-to-one calls are on the way. Leave your email on my link page to hear first.</p>
-    <a class="btn pri" href="${STORE_URL}" target="_blank" rel="noopener">Get notified</a></div></div>`;
-  $('#storeGrid').innerHTML = [...prods, ...docs].join('') + (prods.length && docs.length ? '' : soon);
-});
+// Scroll effects: the video grows, the story lights up, the book turns.
+const say = $('#say'); say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+const words = [...say.children];
+const at = (el, from, to) => { const y = el.getBoundingClientRect().top / innerHeight; return Math.min(1, Math.max(0, (from - y) / (from - to))); };
+let due = false;
+function paint() {
+  due = false;
+  const g = at($('#newest'), 1, .2); $('#newest').style.setProperty('--s', .78 + .22 * g);
+  const r = say.getBoundingClientRect(), p = (innerHeight * .8 - r.top) / (r.height + innerHeight * .25);
+  words.forEach((w, i) => w.classList.toggle('on', i / words.length < p));
+  $('#vol').style.setProperty('--ry', (-52 + 40 * at($('#vol'), 1, .1)) + 'deg');
+}
+if (calm) words.forEach(w => w.classList.add('on'));
+else { addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(paint); } }, {passive: true}); addEventListener('resize', paint); paint(); }
 }
 </script>
+<script type="module" src="film.js?v=1"></script>
 </body>
 </html>

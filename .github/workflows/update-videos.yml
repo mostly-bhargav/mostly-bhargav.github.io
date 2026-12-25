@@ -17,19 +17,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Add new uploads to videos.json
+      - name: Add new uploads, hide deleted or private ones
         run: python3 update.py --videos
       - name: Publish if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet videos.json; then
-            echo "No new uploads."
+            echo "Nothing changed."
           else
             git config user.name "Bhargav6478"
             git config user.email "144130991+Bhargav6478@users.noreply.github.com"
             git add videos.json
-            git commit -m "Add new YouTube uploads"
+            git commit -m "Update the video list"
             git push
             # pushes made by this job don't always start a Pages build, so ask for one
             gh api -X POST repos/${{ github.repository }}/pages/builds || true
