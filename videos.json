@@ -22,15 +22,23 @@
    "label": "Fun & more"
   }
  ],
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "videos": [
   {
-   "id": "ZVO3ZbPuGKo",
-   "raw": "Log Kya Kahenge? Main Bhi Darti Thi #indiansinuk #lifeinuk #ukjobs #shortsfeed",
+   "id": "xZGY6jKjVc8",
+   "raw": "Happy new year! #indiansinuk #lifeinuk #ukjobs #graduatevisa",
    "type": "short",
-   "published": "2026-12-30",
-   "title": "Log Kya Kahenge? Main Bhi Darti Thi",
-   "topic": "fun"
+   "published": "2026-12-31",
+   "title": "Happy new year!",
+   "topic": "visa"
+  },
+  {
+   "id": "SKEAkkTwyU8",
+   "raw": "UK Mein Sponsor Nahi Mila Toh? Humne Apna Plan B Shuru Kiya",
+   "type": "long",
+   "published": "2026-12-31",
+   "title": "UK Mein Sponsor Nahi Mila Toh? Humne Apna Plan B Shuru Kiya",
+   "topic": "money"
   },
   {
    "id": "2S10ysC_27w",
@@ -814,6 +822,12 @@
   {
    "id": "PZmcFdoG6bc",
    "type": "short",
+   "topic": "fun"
+  },
+  {
+   "id": "ZVO3ZbPuGKo",
+   "type": "short",
+   "published": "2026-12-30",
    "topic": "fun"
   }
  ]
